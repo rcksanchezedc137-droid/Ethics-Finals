@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ethics & Moral Theology — Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #b8963e;
+    --gold-light: #f5e9c8;
+    --gold-dark: #7a611f;
+    --bg: #faf9f6;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --border: #e8e0d0;
+    --accent: #2c4a3e;
+    --accent-light: #e8f0ed;
+    --red: #8b2020;
+    --red-light: #f5e8e8;
+    --blue: #1a3a5c;
+    --blue-light: #e8eef5;
+    --purple: #3d2b5c;
+    --purple-light: #ede8f5;
+    --tag-bg: #f0ebe0;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+  /* NAV */
+  nav {
+    background: var(--accent);
+    color: white;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  nav .nav-brand {
+    font-family: 'Lora', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold-light);
+    padding: 14px 1rem 14px 0;
+    border-right: 1px solid rgba(255,255,255,0.15);
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+  }
+  nav a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 14px 10px;
+    transition: color 0.15s;
+    flex-shrink: 0;
+  }
+  nav a:hover { color: var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--accent) 0%, #1a3028 100%);
+    color: white;
+    padding: 3.5rem 2rem 3rem;
+    text-align: center;
+  }
+  .hero h1 {
+    font-family: 'Lora', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .hero .sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+  .topic-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .topic-pills a {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: all 0.15s;
+  }
+  .topic-pills a:hover {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+  }
+
+  /* SEARCH */
+  .search-bar {
+    max-width: 600px;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+  }
+  .search-bar input {
+    width: 100%;
+    padding: 10px 16px 10px 40px;
+    border: 1.5px solid var(--border);
+    border-radius: 30px;
+    font-size: 14px;
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--surface);
+    outline: none;
+    transition: border-color 0.15s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 14px center;
+  }
+  .search-bar input:focus { border-color: var(--gold); }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+  /* TOPIC CARD */
+  .topic-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .topic-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.15s;
+  }
+  .topic-header:hover { background: #fdfcf8; }
+  .topic-num {
+    font-family: 'Lora', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 36px;
+  }
+  .topic-title-wrap { flex: 1; }
+  .topic-title {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .topic-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-style: italic;
+  }
+  .topic-toggle {
+    font-size: 18px;
+    color: var(--text-muted);
+    transition: transform 0.25s;
+    margin-top: 4px;
+  }
+  .topic-body { display: none; }
+  .topic-body.open { display: block; }
+  .topic-toggle.open { transform: rotate(180deg); }
+
+  /* GUIDE QUESTIONS SECTION */
+  .guide-questions {
+    background: var(--accent-light);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+  }
+  .guide-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .guide-label::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  .guide-list {
+    list-style: none;
+    padding: 0;
+  }
+  .guide-list li {
+    font-size: 13px;
+    color: var(--accent);
+    padding: 3px 0 3px 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .guide-list li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-size: 11px;
+    top: 5px;
+  }
+  .guide-list li.sub {
+    padding-left: 32px;
+    color: var(--text-muted);
+  }
+  .guide-list li.sub::before { content: '◦'; left: 16px; }
+
+  /* Q&A SECTION */
+  .qa-section { padding: 1.5rem; }
+  .qa-item {
+    margin-bottom: 1.75rem;
+    border-left: 3px solid var(--gold);
+    padding-left: 1rem;
+  }
+  .qa-item:last-child { margin-bottom: 0; }
+  .qa-question {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+    line-height: 1.4;
+  }
+  .qa-answer {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.8;
+  }
+  .qa-answer p { margin-bottom: 0.5rem; }
+  .qa-answer p:last-child { margin-bottom: 0; }
+
+  /* TABLES */
+  .qa-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0.75rem 0;
+    font-size: 13px;
+  }
+  .qa-table th {
+    background: var(--accent);
+    color: white;
+    padding: 7px 10px;
+    text-align: left;
+    font-weight: 500;
+  }
+  .qa-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .qa-table tr:nth-child(even) td { background: var(--bg); }
+
+  /* BLOCKS */
+  .block {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin: 0.75rem 0;
+    font-size: 13.5px;
+  }
+  .block-info { background: var(--blue-light); border-left: 3px solid var(--blue); }
+  .block-warn { background: var(--red-light); border-left: 3px solid var(--red); }
+  .block-tip { background: var(--gold-light); border-left: 3px solid var(--gold); }
+  .block-green { background: var(--accent-light); border-left: 3px solid var(--accent); }
+  .block-purple { background: var(--purple-light); border-left: 3px solid var(--purple); }
+
+  .block strong { font-weight: 600; }
+
+  /* NUMBERED LIST */
+  .num-list { counter-reset: numl; list-style: none; padding: 0; margin: 0.5rem 0; }
+  .num-list li {
+    counter-increment: numl;
+    padding: 4px 0 4px 28px;
+    position: relative;
+    font-size: 14px;
+  }
+  .num-list li::before {
+    content: counter(numl);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    background: var(--gold);
+    color: white;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .dot-list { list-style: none; padding: 0; margin: 0.4rem 0; }
+  .dot-list li {
+    padding: 2px 0 2px 16px;
+    position: relative;
+    font-size: 13.5px;
+  }
+  .dot-list li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+  }
+
+  /* EXAM TIP */
+  .exam-tip {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin-top: 1.5rem;
+    color: var(--gold-dark);
+  }
+  .exam-tip strong { display: block; margin-bottom: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* PILL TAGS */
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 2px;
+  }
+  .tag.red { background: var(--red-light); color: var(--red); }
+  .tag.blue { background: var(--blue-light); color: var(--blue); }
+  .tag.green { background: var(--accent-light); color: var(--accent); }
+
+  /* QUOTE */
+  blockquote {
+    border-left: 3px solid var(--gold);
+    padding: 8px 12px;
+    margin: 0.75rem 0;
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 13.5px;
+    background: var(--bg);
+    border-radius: 0 6px 6px 0;
+  }
+  blockquote cite { display: block; font-style: normal; font-size: 12px; margin-top: 4px; font-weight: 500; }
+
+  /* GRID CARDS */
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 0.75rem 0;
+  }
+  .mini-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .mini-card .mc-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .mini-card .mc-body { font-size: 12.5px; color: var(--text-muted); line-height: 1.6; }
+
+  /* BACK TO TOP */
+  .back-top { text-align: center; padding: 1rem 0; }
+  .back-top a {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-decoration: none;
+  }
+  .back-top a:hover { color: var(--accent); }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.6rem; }
+    .qa-section { padding: 1rem; }
+    .guide-questions { padding: 0.75rem 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="top">
+  <span class="nav-brand">Ethics & Morality</span>
+  <a href="#topic1">1. Ethics Unbound</a>
+  <a href="#topic2">2. Starting Point</a>
+  <a href="#topic3">3. Sources</a>
+  <a href="#topic4">4. Human Freedom</a>
+  <a href="#topic5">5. Human Person</a>
+  <a href="#topic6">6. Moral Law</a>
+  <a href="#topic7">7. Conscience</a>
+  <a href="#topic8">8. Sin</a>
+  <a href="#topic9">9. Moral Actions</a>
+  <a href="#topic10">10. Personal Ethics</a>
+</nav>
+
+<div class="hero">
+  <h1>Ethics &amp; Moral Theology</h1>
+  <p class="sub">San Beda College Alabang &middot; General Ethics &middot; Complete Oral Exam Review</p>
+  <div class="topic-pills">
+    <a href="#topic1">Ethics Unbound</a>
+    <a href="#topic2">Starting Point of Morality</a>
+    <a href="#topic3">Sources of Morality</a>
+    <a href="#topic4">Human Freedom</a>
+    <a href="#topic5">Human Person</a>
+    <a href="#topic6">Moral Law</a>
+    <a href="#topic7">Conscience</a>
+    <a href="#topic8">Sin</a>
+    <a href="#topic9">Moral Actions</a>
+    <a href="#topic10">Personal Ethics</a>
+  </div>
+</div>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" placeholder="Quick find: e.g. capital sins, conscience, just war…" oninput="doSearch()">
+</div>
+
+<div class="container" id="mainContainer">
+
+<!-- ===== TOPIC 1 ===== -->
+<div class="topic-card" id="topic1">
+  <div class="topic-header" onclick="toggleTopic('body1','tog1')">
+    <div class="topic-num">01</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Ethics Unbound</div>
+      <div class="topic-subtitle">A Contemporary Guide to the Good Life</div>
+    </div>
+    <div class="topic-toggle" id="tog1">▼</div>
+  </div>
+
+  <div class="topic-body" id="body1">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What is the difference between Ethics and Morals?</li>
+        <li>Why should one act ethically?</li>
+        <li>Why care about ethics?</li>
+        <li>What are the core principles of ethical thinking and their role in moral decision-making?</li>
+        <li>What is a moral standard? What are normative standards? What are other normative standards?</li>
+        <li>What are the challenges of ethics in real-life situations?</li>
+        <li class="sub">Moral relativism</li>
+        <li class="sub">Cultural differences</li>
+        <li class="sub">Conflicting values</li>
+      </ul>
+    </div>
+
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is the difference between Ethics and Morals?</div>
+        <div class="qa-answer">
+          <p><strong>Ethics</strong> is the branch of philosophy that studies what is right or wrong. It is a systematic and reasoned inquiry — it asks "What is good?" at a big, universal level. Ethics is more <em>theoretical</em>.</p>
+          <p><strong>Morals</strong> are your personal principles and values about right and wrong — often rooted in culture, religion, or upbringing. Morals are more <em>practical</em>; they reflect what a person actually believes and does.</p>
+          <div class="block block-tip"><strong>Key distinction:</strong> Ethics is the <em>study</em>; morality is the <em>lived practice</em>. A person can have strong personal morals yet still behave unethically — like the Filipino song "Banal na Aso, Santong Kabayo" shows: being outwardly religious without real moral conversion is empty.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">Why should one act ethically?</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li><strong>It is required for life.</strong> As humans, we need to survive and thrive. Ethics helps us figure out the best ways to act so each of us can live a productive life.</li>
+            <li><strong>It is required for society.</strong> To be a good member of society, you must follow the rules and laws that govern your community.</li>
+            <li><strong>For religious reasons.</strong> People who follow a religion act in line with the moral rules set by that religion — rules that come from sacred texts or the direction of a divine being.</li>
+            <li><strong>For self-interest.</strong> Some thinkers believe people act to protect their own well-being — acting ethically keeps you out of trouble and builds trust with others.</li>
+            <li><strong>Because humans are naturally ethical.</strong> Certain acts feel naturally good or naturally bad. Humans may pursue moral life because of an in-born sense of right.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">Why care about Ethics?</div>
+        <div class="qa-answer">
+          <ul class="dot-list">
+            <li>It fosters positive relationships and trust between people.</li>
+            <li>It promotes fairness and social harmony.</li>
+            <li>It creates a more just and equal society.</li>
+            <li>It encourages responsible decision-making.</li>
+            <li>It helps us navigate complex moral dilemmas.</li>
+          </ul>
+          <blockquote>James 2:26 — "Faith without works is dead." Being "religious" is not the same as being moral. Faith must be expressed through ethical action.</blockquote>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the core principles of ethical thinking?</div>
+        <div class="qa-answer">
+          <p>These four principles were identified by <strong>Tom Beauchamp and Jim Childress</strong> as the common pillars of moral life:</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">1. Autonomy</div><div class="mc-body">Respect a person's right to make their own choices. Example: getting informed consent before a medical procedure.</div></div>
+            <div class="mini-card"><div class="mc-title">2. Beneficence</div><div class="mc-body">Strive to do good that benefits others. Example: a doctor providing free treatment to the poor.</div></div>
+            <div class="mini-card"><div class="mc-title">3. Non-maleficence</div><div class="mc-body">Do not intentionally cause harm. The doctor's guiding rule: "First, do no harm."</div></div>
+            <div class="mini-card"><div class="mc-title">4. Justice</div><div class="mc-body">Treat others fairly and distribute benefits equally. Example: scholarships for low-income students.</div></div>
+          </div>
+          <p style="margin-top:8px; font-size:13.5px;">A fifth principle is <strong>Veracity</strong> — always tell the truth, even when it is hard.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is a moral standard? What are normative standards?</div>
+        <div class="qa-answer">
+          <p>A <strong>moral standard</strong> is a code of what is right and wrong — the foundation of ethical judgment. It is the measure by which actions are evaluated as good or evil.</p>
+          <p><strong>Normative systems</strong> are frameworks that guide and direct human behavior — they tell us what we <em>ought</em> to do. The main ones are:</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">Etiquette</div><div class="mc-body">Social rules for polite behavior — manners, norms. Not legally enforceable.</div></div>
+            <div class="mini-card"><div class="mc-title">Law</div><div class="mc-body">Enforceable rules with rewards and penalties. Created by human authorities.</div></div>
+            <div class="mini-card"><div class="mc-title">Religion</div><div class="mc-body">Moral codes based on spiritual beliefs — e.g., the Ten Commandments.</div></div>
+            <div class="mini-card"><div class="mc-title">Ethics / Morality</div><div class="mc-body">Universal principles of right and wrong that go beyond culture.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the challenges of ethics in real-life situations?</div>
+        <div class="qa-answer">
+          <div class="block block-warn"><strong>⚡ Moral Relativism</strong> — the view that ethical standards are not universal but depend on the individual, culture, or society. This leads to ethical confusion and makes it hard to condemn anything as truly wrong.</div>
+          <div class="block block-info"><strong>🌍 Cultural Differences</strong> — different cultures have different ethical frameworks shaped by history, religion, and society. A practice celebrated in one culture may violate the moral standards of another.</div>
+          <div class="block block-purple"><strong>⚖️ Conflicting Values</strong> — in complex situations, people may face competing obligations: loyalty vs. honesty, individual freedom vs. community welfare, or following orders vs. moral conscience.</div>
+        </div>
+      </div>
+
+      <div class="exam-tip"><strong>Exam Tip</strong> Know the difference between ethics and morals — professors love this. Have one short real-life example ready for each core principle. For challenges, always name all three: moral relativism, cultural differences, conflicting values.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 2 ===== -->
+<div class="topic-card" id="topic2">
+  <div class="topic-header" onclick="toggleTopic('body2','tog2')">
+    <div class="topic-num">02</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">The Starting Point of Morality</div>
+      <div class="topic-subtitle">God, Moral Theology, and Images of Divine Love</div>
+    </div>
+    <div class="topic-toggle" id="tog2">▼</div>
+  </div>
+  <div class="topic-body" id="body2">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What does it mean to say that God is the starting point of morality?</li>
+        <li>Why is morality without God considered incomplete in Christian ethics?</li>
+        <li>How does our image of God influence our moral decisions?</li>
+        <li>What are the images of God in the Gospel? Analyze each.</li>
+        <li class="sub">The Good Shepherd</li>
+        <li class="sub">The Suffering God</li>
+        <li class="sub">The Father in the Prodigal Son</li>
+        <li>Enumerate the distorted images of God and explain.</li>
+        <li class="sub">God who is only for myself</li>
+        <li class="sub">God as strict lawgiver</li>
+        <li class="sub">God as a judge who rewards and punishes</li>
+        <li class="sub">God who tests our faith</li>
+        <li class="sub">God who controls my life</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What does it mean to say that God is the starting point of morality?</div>
+        <div class="qa-answer">
+          <p>Moral Theology is the study of God's revelation as the rule of human behavior, so that we can reach salvation. It properly begins with God and God's love — not with us.</p>
+          <blockquote>St. John Paul II: "The moral life is a response to the many gratuitous initiatives taken by God out of God's love." — Moral life starts with God's initiative, not our own.</blockquote>
+          <p>God freely created human persons to share in His blessed life. Since God created us, we cannot be our own reason and purpose. So the focus of Moral Theology is our final end — happiness (beatitude) in God — and the ways to reach it.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">Why is morality without God considered incomplete in Christian ethics?</div>
+        <div class="qa-answer">
+          <p>In Christian ethics, morality is fundamentally a <em>response to God's love</em>. Without God as the starting point, morality loses its ultimate foundation, purpose, and source. Moral life is not just about rules — it is about <strong>relationship</strong> with God.</p>
+          <ul class="dot-list">
+            <li>Without God, there is no ultimate goal (beatitude) to strive toward.</li>
+            <li>Morality becomes purely human-centered, subjective, or culturally relative.</li>
+            <li>The Trinity — as a communion of love — is the model for all moral relationships. Without God, this model disappears.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">How does our image of God influence our moral decisions?</div>
+        <div class="qa-answer">
+          <p>Since moral life is a <em>response to God</em>, how we imagine God directly shapes how we respond morally. A distorted image of God produces a distorted morality.</p>
+          <ul class="dot-list">
+            <li>If we see God as a <strong>harsh judge</strong> → morality becomes fear-driven and rule-obsessed.</li>
+            <li>If we see God as a <strong>loving Father</strong> → morality becomes a joyful response to love.</li>
+            <li>If we see God as <strong>distant</strong> → we separate our spiritual life from our ethical life.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the images of God in the Gospels? Analyze each.</div>
+        <div class="qa-answer">
+          <div class="block block-green"><strong>1. The Father in the Prodigal Son (Lk 15:11-32)</strong><br>A younger son wastes his inheritance, then returns in repentance. The father runs to meet him, embraces him, and throws a feast.<br><br><strong>Lesson:</strong> God's love is unconditional — it does not depend on our behavior. Our sins do not shrink God's love. God does not force us; He invites us. We are called to love freely, not as a transaction.</div>
+          <div class="block block-info"><strong>2. The Good Shepherd (Jn 10:11-18; Lk 15:4-7)</strong><br>A shepherd leaves 99 sheep to find the one that is lost. When found, he carries it home rejoicing.<br><br><strong>Lesson:</strong> God does not want anyone to be lost to sin. He actively seeks us out. We should never give up on ourselves or others — no one is too lost for God to find.</div>
+          <div class="block block-warn"><strong>3. The Suffering God (Jn 3:16; the Crucifixion)</strong><br>God so loved the world that He gave His only Son to die for us.<br><br><strong>Lesson:</strong> God's love is so deep He was willing to suffer for us. The cross is the ultimate expression of self-giving love. God's response to sin is forgiveness, not punishment.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the distorted images of God? Explain each.</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li><strong>God who is only for myself</strong> — A personalized God who has no concern for how I live morally. This separates spiritual life from moral life: "I can say I love God but still hate my neighbor." Correction: God cares about the world and how we treat others.</li>
+            <li><strong>God as strict lawgiver</strong> — Overemphasis on God as rule-maker creates a morality of checklists with little focus on personal growth. Correction: The goal is imitation of Christ, not just following a list of rules.</li>
+            <li><strong>God as judge who rewards and punishes</strong> — A God who watches every action and punishes evil. This inspires fear, not love. Correction: God is primarily a God of mercy. If we choose to stay apart from God, we condemn ourselves — God does not punish us.</li>
+            <li><strong>God who tests our faith</strong> — The idea that God sends suffering as "tests." Correction: A God who eternally loves us does not test us. Suffering is not punishment or a divine test.</li>
+            <li><strong>God who controls my life</strong> — God as a puppeteer, removing human freedom. Correction: God respects human freedom. Moral life requires our active, free participation — not fatalistic surrender.</li>
+          </ul>
+          <div class="exam-tip"><strong>Exam Tip</strong> For the distorted images, remember the correction for each — professors often ask "what is the right understanding?"</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 3 ===== -->
+<div class="topic-card" id="topic3">
+  <div class="topic-header" onclick="toggleTopic('body3','tog3')">
+    <div class="topic-num">03</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Sources of Christian Morality</div>
+      <div class="topic-subtitle">Scripture · Natural Law · Magisterium</div>
+    </div>
+    <div class="topic-toggle" id="tog3">▼</div>
+  </div>
+  <div class="topic-body" id="body3">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>Why must Scripture exercise authority on the moral life of Christians?</li>
+        <li>The Critical Approaches of Sacred Scriptures to Moral Theology</li>
+        <li class="sub">Why is it important to read the Bible in the context of faith?</li>
+        <li>Why is Natural Law considered universal? How does it help distinguish good from evil?</li>
+        <li>What is the relationship between Natural Law and the Bible?</li>
+        <li>What is the role of the Magisterium? Who exercises it? Why is it important?</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">Why must Scripture exercise authority on the moral life of Christians?</div>
+        <div class="qa-answer">
+          <p>The Bible is inspired by God and written by human authors. As the revealed Word of God, it is authoritative in revealing moral positions and ethical values.</p>
+          <ul class="dot-list">
+            <li>The Bible is the starting point of Christian morality — it reveals Christ, whom we should imitate.</li>
+            <li>Its primary concern is to push people to be and do <em>more than the minimum</em>.</li>
+            <li>The moral doctrine Jesus preached — his words, deeds, and teachings — forms the "moral rule of the Christian life."</li>
+          </ul>
+          <blockquote>"Be imitators of God, as beloved children, and live in love as Christ loved us." — Ephesians 5:1-2</blockquote>
+          <p>However, moral rules from Scripture must also be grounded in tradition and in harmony with reason and human nature.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">Why is it important to read the Bible in the context of faith? (Critical Approaches)</div>
+        <div class="qa-answer">
+          <p>The Bible took more than a thousand years to take shape, written in different periods, social settings, and literary forms. It does not have one single theology — it has many. We cannot impose one interpretation on all of its moral content.</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">1. Exegetical Task</div><div class="mc-body">Find the original meaning of the text in its historical context. Who wrote it? To whom? Why?</div></div>
+            <div class="mini-card"><div class="mc-title">2. Hermeneutical Task</div><div class="mc-body">Find the meaning of the text <em>today</em>. What does this passage mean for us now?</div></div>
+            <div class="mini-card"><div class="mc-title">3. Methodological Task</div><div class="mc-body">Determine <em>how to use</em> Scripture for moral reflection — like the Commandments or Beatitudes.</div></div>
+            <div class="mini-card"><div class="mc-title">4. Theological Task</div><div class="mc-body">Combine the Bible with other moral wisdom — natural law, experience, church tradition.</div></div>
+          </div>
+          <div class="block block-warn"><strong>Warning:</strong> Never use Bible passages out of context. "An eye for an eye" (Ex 21:24) was meant to <em>limit</em> punishment, not justify revenge. Always ask: Is this consistent with the love of Christ?</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">Why is Natural Law universal? How does it help distinguish good from evil?</div>
+        <div class="qa-answer">
+          <p>Natural Law (developed by St. Thomas Aquinas) is universal because it is written in human nature itself — accessible to all people through reason, regardless of religion or culture.</p>
+          <p>Aquinas identified three types of law: <strong>Eternal Law</strong> (God's unchanging plan for all creation), <strong>Natural Law</strong> (God's plan revealed through reason — "do good, avoid evil"), and <strong>Human Law</strong> (laws created by human authorities).</p>
+          <p>It helps distinguish good from evil through three human inclinations:</p>
+          <ul class="num-list">
+            <li><strong>Self-preservation</strong> — the drive to protect life. So killing is wrong.</li>
+            <li><strong>Reproduction and caring for offspring</strong> — acts against family and procreation are considered disordered.</li>
+            <li><strong>Reason and social harmony</strong> — humans are social beings. Our choices affect others.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the relationship between Natural Law and the Bible?</div>
+        <div class="qa-answer">
+          <p>Natural Law and Scripture are <strong>complementary, not contradictory</strong>. They both point to the same moral truth, and both come from the same ultimate author: God.</p>
+          <ul class="dot-list">
+            <li><strong>Scripture</strong> = revealed moral truth (from divine revelation)</li>
+            <li><strong>Natural Law</strong> = moral truth discoverable through reason (from God's creation)</li>
+          </ul>
+          <p>Example: "You shall not kill" (Ex 20:13) aligns perfectly with the Natural Law inclination toward self-preservation.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the role of the Magisterium? Who exercises it? Why is it important?</div>
+        <div class="qa-answer">
+          <p>The <strong>Magisterium</strong> is the Church's official teaching authority — the living, authentic interpreter of God's Word (both Scripture and Tradition).</p>
+          <table class="qa-table">
+            <tr><th>Question</th><th>Answer</th></tr>
+            <tr><td>Who exercises it?</td><td>The Pope and the Bishops in communion with him — successors of the Apostles.</td></tr>
+            <tr><td>What does it do?</td><td>Interprets Scripture and Tradition, defines dogmas, provides moral guidance on new issues.</td></tr>
+            <tr><td>Why is it important?</td><td>Ensures unity of faith, guards against misinterpretation, applies timeless principles to new moral situations.</td></tr>
+          </table>
+          <div class="block block-info"><strong>Two forms:</strong> <em>Ordinary Magisterium</em> — day-to-day teaching through encyclicals, pastoral letters, catechism. <em>Extraordinary (Solemn) Magisterium</em> — infallible definitions made ex cathedra by the Pope or an Ecumenical Council.</div>
+          <p style="font-size:13px; margin-top:6px;">The five sources of Christian morality are: <span class="tag">Jesus</span> <span class="tag">Bible</span> <span class="tag">Magisterium</span> <span class="tag">Natural Law</span> <span class="tag">Experience</span></p>
+        </div>
+      </div>
+
+      <div class="exam-tip"><strong>Exam Tip</strong> Know all four critical tasks for Scripture. For Natural Law, know the three human inclinations. For the Magisterium, be clear on who exercises it and why it matters.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 4 ===== -->
+<div class="topic-card" id="topic4">
+  <div class="topic-header" onclick="toggleTopic('body4','tog4')">
+    <div class="topic-num">04</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Human Freedom</div>
+      <div class="topic-subtitle">Authentic Freedom · Fundamental Option · Moral Choice</div>
+    </div>
+    <div class="topic-toggle" id="tog4">▼</div>
+  </div>
+  <div class="topic-body" id="body4">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What is true freedom vs. what freedom is not?</li>
+        <li>What is authentic Christian freedom? Analyze "freedom from" and "freedom for."</li>
+        <li>Explain fundamental option and fundamental choice.</li>
+        <li>Evaluate: "The more one does what is good, the freer one becomes." How does this apply in real-life moral decisions?</li>
+        <li>What limits or shapes human freedom?</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is true freedom? What is it not?</div>
+        <div class="qa-answer">
+          <table class="qa-table">
+            <tr><th>Freedom is NOT…</th><th>Freedom IS…</th></tr>
+            <tr><td>The right to say or do anything</td><td rowspan="3">The power — rooted in reason and will — to act or not to act, to do this or that, and so to perform deliberate actions on your own responsibility. (CCC 1741)</td></tr>
+            <tr><td>A license to do whatever you want</td></tr>
+            <tr><td>The absence of rules</td></tr>
+          </table>
+          <p style="margin-top:8px;">Two elements define freedom: <strong>Voluntariness</strong> (acting out of your own free will) and <strong>Responsibility</strong> (being accountable for your actions and their consequences).</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is authentic Christian freedom? What is "freedom from" and "freedom for"?</div>
+        <div class="qa-answer">
+          <p>The Gospel of Jesus Christ is a message of liberation. Authentic freedom is not found in prejudice, deceit, or ignorance — it is found in seeking the truth that leads toward the Good.</p>
+          <div class="block block-info"><strong>"Freedom FROM" — liberation from obstacles:</strong><br>
+            Interior: ignorance, disordered passions, fears, bad habits, prejudice<br>
+            Exterior: violent threats or compulsion<br>
+            Biological: inherited defects, drugs<br>
+            Psychological: unconscious compulsions
+          </div>
+          <div class="block block-green"><strong>"Freedom FOR" — directed toward positive goals:</strong><br>
+            We strive to overcome sin and obstacles (our task).<br>
+            We strive to grow responsibly (our process).<br>
+            We are directed toward Freedom, Holiness, and Fullness of Life in Christ.
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is fundamental option vs. fundamental choice?</div>
+        <div class="qa-answer">
+          <table class="qa-table">
+            <tr><th>Fundamental Option</th><th>Freedom of Choice</th></tr>
+            <tr>
+              <td>A life orientation — the direction of your whole life either toward or away from God.<br><br>Positive: a life of grace, directed toward God.<br>Negative: a life directed away from God (sin).<br><br>Question: "What kind of person am I becoming?"</td>
+              <td>The freedom to choose specific acts — to act this way or that way.<br><br>Involves: awareness of options, deliberation, and a voluntary decision.<br><br>Question: "What will I choose to do?"</td>
+            </tr>
+          </table>
+          <p style="margin-top:8px; font-size:13.5px;">The Fundamental Option is the deeper level of freedom — it shapes the weight of our individual choices. Repeated choices either strengthen or weaken our orientation toward God.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">"The more one does what is good, the freer one becomes." How does this apply in real life?</div>
+        <div class="qa-answer">
+          <p>When we consistently choose good, we develop habits (virtues) that make it easier and more natural to keep choosing good. Sin, on the other hand, is enslaving — it creates disordered attachments that limit freedom.</p>
+          <ul class="dot-list">
+            <li>A person who practices honesty regularly finds it easier to be honest even in hard situations — they are freer from the temptation to lie.</li>
+            <li>A person enslaved to addiction has severely reduced freedom — their choices are constrained by the addiction.</li>
+            <li>Freedom grows through virtues: patience, courage, justice, and prudence.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What limits or shapes human freedom?</div>
+        <div class="qa-answer">
+          <ul class="dot-list">
+            <li><strong>Ignorance</strong> — lack of knowledge can reduce moral responsibility.</li>
+            <li><strong>Passion and emotion</strong> — strong feelings can cloud judgment.</li>
+            <li><strong>Fear and duress</strong> — acting under threat reduces your free choice.</li>
+            <li><strong>Bad habits (vice)</strong> — repeated sin weakens the will's ability to choose good.</li>
+            <li><strong>Psychological disorders</strong> — unconscious compulsions can reduce freedom.</li>
+            <li><strong>Social and structural sin</strong> — unjust social structures can constrain individual freedom.</li>
+            <li><strong>Grace</strong> — paradoxically, grace expands freedom by healing the will and directing it toward good.</li>
+          </ul>
+          <div class="exam-tip"><strong>Exam Tip</strong> The key distinction here is fundamental option vs. freedom of choice — professors often ask for this. Also know the three elements that determine the morality of an act: Object, Intention, and Circumstances.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 5 ===== -->
+<div class="topic-card" id="topic5">
+  <div class="topic-header" onclick="toggleTopic('body5','tog5')">
+    <div class="topic-num">05</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">The Human Person</div>
+      <div class="topic-subtitle">Christian Anthropology · Bioethics · Moral Principles</div>
+    </div>
+    <div class="topic-toggle" id="tog5">▼</div>
+  </div>
+  <div class="topic-body" id="body5">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What is the Christian understanding of the human person?</li>
+        <li>What is dualism? Why is it wrong?</li>
+        <li>What are the dogmas that challenge dualism?</li>
+        <li>The Principle of Stewardship</li>
+        <li>The Principle of Totality</li>
+        <li>The Principle of Double Effect</li>
+        <li>The Principle of Integral Cause</li>
+        <li>The Christian concept of man</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Christian understanding of the human person?</div>
+        <div class="qa-answer">
+          <p>Christian morality holds that the human person is the <em>key</em> to moral theology. Moral life is the call to become loving persons — life with others in community before God, in imitation of Jesus Christ.</p>
+          <p>Key terms: <span class="tag">Man</span> — general term for the human race. <span class="tag">Human Being</span> — distinguishes us from animals. <span class="tag">Person</span> — a human being with rights, protection, responsibilities, and dignity. <span class="tag">Human Nature</span> — what makes humans unique among all creatures.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is dualism? Why is it wrong?</div>
+        <div class="qa-answer">
+          <p>Dualism is the philosophical view (from Greek philosophy) that the human person is made of two separate, opposing substances: the body (material, inferior) and the soul (spiritual, superior). The body is seen as a prison or machine.</p>
+          <div class="block block-warn"><strong>Why it is wrong:</strong><br>
+            It degrades the body, which Christianity affirms as sacred and good.<br>
+            It separates the spiritual from the physical, creating a fractured self.<br>
+            It can lead to either contempt of the body or careless use of the body — both are wrong.
+          </div>
+          <div class="block block-green"><strong>Christian answer:</strong> The human person is a unity of body and soul — not two separate beings stuck together. Our body is sacred because it is a precious gift from God. (Similar to the Filipino excuse "Sapagkat Ako ay Tao Lamang" — using human weakness to avoid responsibility.)</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the dogmas that challenge dualism?</div>
+        <div class="qa-answer">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">The Incarnation</div><div class="mc-body">"The Word made flesh" (Jn 1:14). God became a human body — directly challenging the idea that the body is inferior or evil.</div></div>
+            <div class="mini-card"><div class="mc-title">Resurrection of the Body</div><div class="mc-body">Christianity affirms that the whole person — body and soul — will be glorified. We are raised bodily, not just spiritually.</div></div>
+            <div class="mini-card"><div class="mc-title">The Sacraments</div><div class="mc-body">Grace is experienced <em>through</em> the body — water, bread, wine, oil, touch. The material world is a vehicle of the sacred.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Principle of Stewardship?</div>
+        <div class="qa-answer">
+          <blockquote>Pope Pius XII: "Man is not the owner of his body nor its absolute lord, but only its user."</blockquote>
+          <p>The human body ultimately belongs to God. We are stewards — caretakers — not owners. This means we must care for the body but cannot do whatever we want with it. This is grounded in: the dignity of the body, the pre-eminence of the soul, solidarity with all people, and God's sovereign dominion over life.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Principle of Totality?</div>
+        <div class="qa-answer">
+          <p>A person may allow individual body parts to be destroyed or altered when and to the extent that it is necessary for the good of the whole person (Pope Pius XII).</p>
+          <p>Examples: mastectomy for cancer, amputation of a gangrenous limb, removal of a kidney — these are all <strong>anatomical mutilations</strong>. <strong>Functional mutilation</strong> (suppressing an organ's function, like sterilization) is more complex and must meet three conditions:</p>
+          <ul class="num-list">
+            <li>The organ's continued presence causes serious damage or threat to the whole body.</li>
+            <li>The damage can be reduced or eliminated by the mutilation.</li>
+            <li>The negative effect (mutilation) is compensated by the positive effect (eliminating danger or easing pain).</li>
+          </ul>
+          <p style="font-size:13px; font-style:italic; margin-top:6px;">Losing a leg is tragic. But losing a leg to save a life is morally justified.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Principle of Double Effect?</div>
+        <div class="qa-answer">
+          <p>A moral principle that explains when it is allowed to perform an action that has <strong>both a good effect and a bad effect</strong>. All four conditions must be met:</p>
+          <ul class="num-list">
+            <li>The act itself must be good or neutral — not intrinsically evil.</li>
+            <li>The good effect must not come from the evil effect — evil cannot be the means to the good.</li>
+            <li>The intention must be the good effect — the evil effect is foreseen but not intended.</li>
+            <li>There must be a proportionate reason — the good achieved must outweigh the evil permitted.</li>
+          </ul>
+          <div class="block block-tip"><strong>Classic example:</strong> A pregnant woman with uterine cancer undergoes a hysterectomy to remove the cancer (good effect = saving her life). The fetus dies as an unintended side effect (bad effect). All four conditions are met — this is morally permissible under Catholic teaching.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Principle of Integral Cause?</div>
+        <div class="qa-answer">
+          <p>"For an act to be morally good, all essential elements of the act must be good. If even one essential element is morally bad, the whole act becomes morally wrong."</p>
+          <p>The three essentials (also called <em>Fontes Moralitatis</em>):</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">Object (Act)</div><div class="mc-body"><em>What</em> you are doing. Some acts are intrinsically evil regardless of intention.</div></div>
+            <div class="mini-card"><div class="mc-title">Intention (Purpose)</div><div class="mc-body"><em>Why</em> you are doing it. A good intention does not make an evil act good.</div></div>
+            <div class="mini-card"><div class="mc-title">Circumstances</div><div class="mc-body">The situation and context. Circumstances can increase or decrease moral goodness but cannot fix an intrinsically evil act.</div></div>
+          </div>
+          <div class="exam-tip"><strong>Exam Tip</strong> Know the seven characteristics of the Christian concept of man: Imago Dei, Open and Relational, Conscious, Embodied Spirit, Historical, Equal in Dignity, God's Partner. These come up often.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 6 ===== -->
+<div class="topic-card" id="topic6">
+  <div class="topic-header" onclick="toggleTopic('body6','tog6')">
+    <div class="topic-num">06</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">The Moral Law</div>
+      <div class="topic-subtitle">The Objective Norm of Morality — Lesson 7</div>
+    </div>
+    <div class="topic-toggle" id="tog6">▼</div>
+  </div>
+  <div class="topic-body" id="body6">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What is law? (St. Thomas Aquinas)</li>
+        <li class="sub">Ordinance of reason</li>
+        <li class="sub">Promulgated</li>
+        <li class="sub">Legitimate authority</li>
+        <li class="sub">Necessary to man</li>
+        <li>What is the Objective Moral Law and why is it important? (CCC 1950, 1954-1956)</li>
+        <li>What are the kinds of law? Give examples. (Divine positive and Human positive law)</li>
+        <li>What are the 3 branches of human positive law?</li>
+        <li>What are the properties of human laws?</li>
+        <li>What are the expressions of law? (Eternal, Revealed, Natural, Human)</li>
+        <li>What are the properties of Natural Law?</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is Law? (St. Thomas Aquinas)</div>
+        <div class="qa-answer">
+          <blockquote>"Law is an ordinance of reason, promulgated by a competent authority, for the sake of the common good." — St. Thomas Aquinas</blockquote>
+          <p>A helpful hook to remember this is <strong>RPAL</strong>:</p>
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">R — Reason</div><div class="mc-body">Laws are rational deliberations intended to guide people toward the good.</div></div>
+            <div class="mini-card"><div class="mc-title">P — Promulgated</div><div class="mc-body">Laws must be made known to those bound to follow them. The public must be aware.</div></div>
+            <div class="mini-card"><div class="mc-title">A — Authority</div><div class="mc-body">Laws are only valid if made by someone with the legitimate right and charge over society.</div></div>
+            <div class="mini-card"><div class="mc-title">L — (common good) Life together</div><div class="mc-body">Laws are necessary for society. Without them, even good intentions fail. Without law, there is anarchy.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Objective Moral Law and why is it important? (CCC 1950, 1954-1956)</div>
+        <div class="qa-answer">
+          <p><strong>CCC 1950:</strong> "Moral law is a work of divine wisdom." It tells us the ways and acts that lead to goodness, and warns us against the ways of evil that turn us away from God.</p>
+          <p><strong>CCC 1954-1956:</strong> "The natural law expresses the original moral sense which enables man to discern by reason the good and the evil."</p>
+          <p>Moral relativism says morality depends only on feelings or culture. Catholic teaching says some moral norms are objectively true because they reflect God's will and human nature. The importance of moral norms:</p>
+          <ul class="num-list">
+            <li>They give the objective criteria for conscience to judge what is morally good or evil.</li>
+            <li>They help our moral development, especially in forming conscience.</li>
+            <li>They offer needed moral stability in our lives.</li>
+            <li>They challenge us to aim beyond our limited experience and correct our moral mistakes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the kinds of law and their examples?</div>
+        <div class="qa-answer">
+          <table class="qa-table">
+            <tr><th>Kind of Law</th><th>What it is</th><th>Example</th></tr>
+            <tr><td><strong>Divine Positive Law</strong></td><td>Promulgated by God's special command. Directs man toward his proper end.</td><td>The Ten Commandments (Decalogue of Moses)</td></tr>
+            <tr><td><strong>Human Positive Law</strong></td><td>Promulgated by a legitimate human authority. Meant to preserve peace and harmony in society.</td><td>Code of Canon Law, Code of Civil Laws</td></tr>
+          </table>
+          <p style="margin-top:8px; font-size:13.5px;">Both types of law originate from Eternal Law — God's design as Supreme Creator to direct all created things to their proper end.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the three branches of Human Positive Law?</div>
+        <div class="qa-answer">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">👨‍👩‍👧 Parental Authority</div><div class="mc-body">Laws and rules within the family unit.</div></div>
+            <div class="mini-card"><div class="mc-title">⛪ The Catholic Church</div><div class="mc-body">Canon Law and Church regulations.</div></div>
+            <div class="mini-card"><div class="mc-title">🏛️ The State</div><div class="mc-body">Civil and criminal law of the land.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the properties of Human Laws?</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li>Must <strong>conform with divine laws</strong> — human law cannot contradict God's law.</li>
+            <li>Must <strong>promote the common good</strong> — the social conditions that allow people to reach their fullness more easily.</li>
+            <li>Must be <strong>just and not discriminatory</strong>.</li>
+            <li>Must be <strong>practicable</strong> — reasonable and achievable.</li>
+            <li>Regulate <strong>external actions only</strong> — they govern behavior, not interior thoughts.</li>
+            <li>Are <strong>fallible</strong> — because human lawmakers can make mistakes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the expressions (four kinds) of Moral Law?</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li><strong>Eternal Law</strong> — God's perfect plan for everything in creation. It is unchanging Truth — God Himself. The work of divine wisdom.</li>
+            <li><strong>Natural Law</strong> — God's plan, the part we can figure out using reason. Its basic rule: "Do good, avoid evil." Applies to all humans everywhere.</li>
+            <li><strong>Revealed (Divine) Law</strong> — what God told us directly through the Bible and Jesus. Example: the Ten Commandments. Directs us to our proper end.</li>
+            <li><strong>Human Law</strong> — rules made by people, drawn from divine and natural law, for the common good. Includes civil law (the law of the land) and canon law (church law).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the properties of Natural Law?</div>
+        <div class="qa-answer">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">Universal</div><div class="mc-body">Applies to every person on earth, regardless of religion, race, or culture.</div></div>
+            <div class="mini-card"><div class="mc-title">Unchangeable</div><div class="mc-body">Stays the same no matter what society says. Morality written in man's heart.</div></div>
+            <div class="mini-card"><div class="mc-title">Obligatory</div><div class="mc-body">Everyone is bound by it — it cannot be set aside or ignored.</div></div>
+            <div class="mini-card"><div class="mc-title">Recognizable</div><div class="mc-body">Anyone can figure it out through reason alone — God gave all humans the ability to reason.</div></div>
+          </div>
+          <div class="exam-tip"><strong>Exam Tip</strong> RPAL is a great hook for Aquinas' definition — use it! Professors like it when you break down the definition step by step. Also be ready to give one example for each of the four kinds of law.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 7 ===== -->
+<div class="topic-card" id="topic7">
+  <div class="topic-header" onclick="toggleTopic('body7','tog7')">
+    <div class="topic-num">07</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Conscience</div>
+      <div class="topic-subtitle">The Judgment &amp; Formation of Conscience</div>
+    </div>
+    <div class="topic-toggle" id="tog7">▼</div>
+  </div>
+  <div class="topic-body" id="body7">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What is conscience? (con-scire = to know)</li>
+        <li>Definition: practical moral judgment; Gaudium et Spes = "the most secret core"</li>
+        <li>Conscience in the Old Testament</li>
+        <li>Conscience in the New Testament</li>
+        <li>Two basic elements of conscience: moral judgment, moral command/obligation</li>
+        <li>Kinds of conscience:</li>
+        <li class="sub">By process of time: Antecedent, Concomitant, Consequent</li>
+        <li class="sub">In relation to certitude: certain, doubtful</li>
+        <li class="sub">According to objective norm: right, erroneous (perplexed, lax, scrupulous, compensatory)</li>
+        <li>When is conscience corrupted?</li>
+        <li>How do we form our conscience?</li>
+        <li>How does one have an erroneous conscience?</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is conscience?</div>
+        <div class="qa-answer">
+          <p>The word conscience comes from the Latin <em>con-scire</em>, meaning "to know within yourself." It is your inner judge — the part of you that tells you if something is right or wrong and pushes you to do the right thing.</p>
+          <blockquote>"Conscience is the most secret core and sanctuary of the human person. There, people are alone with God, whose voice echoes in their depths." — Gaudium et Spes</blockquote>
+          <p>Conscience has two basic elements:</p>
+          <ul class="dot-list">
+            <li><strong>Moral Judgment</strong> — the ability to discern what is right or wrong in a specific situation.</li>
+            <li><strong>Moral Obligation (Command)</strong> — the inner command to act on that judgment — to do good and avoid evil.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is conscience in the Old and New Testament?</div>
+        <div class="qa-answer">
+          <div class="block block-info"><strong>Old Testament:</strong> The word "conscience" appears only once (Wisdom 17:11). In the OT, it is understood as the internal voice of God calling for faithfulness to the covenant. The emphasis is on what lies in the heart, interior disposition, and purity of intention — not just external actions.</div>
+          <div class="block block-green"><strong>New Testament:</strong> The term does not appear directly in the Gospels, but Jesus emphasized the primacy, dignity, and inviolability of conscience. The NT stresses: what lies in the heart, interior disposition, and purity of intention in all acts.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the kinds of conscience? (By process of time)</div>
+        <div class="qa-answer">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">A. Antecedent</div><div class="mc-body"><em>Before the action.</em> Helps you examine the morality of an act before doing it. It permits or forbids.</div></div>
+            <div class="mini-card"><div class="mc-title">B. Concomitant</div><div class="mc-body"><em>During the action.</em> Actual awareness of moral responsibility while doing something. It scolds or approves.</div></div>
+            <div class="mini-card"><div class="mc-title">C. Consequent</div><div class="mc-body"><em>After the action.</em> Looking back to review what you did. It gives peace if you did right, or guilt if you did wrong.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the kinds of conscience? (By certitude and objective norm)</div>
+        <div class="qa-answer">
+          <p><strong>In relation to certitude:</strong></p>
+          <ul class="dot-list">
+            <li><strong>Certain</strong> — passes judgment without fear of error. Comes from sincere intention to do what is right.</li>
+            <li><strong>Doubtful</strong> — uncertain about the morality of an action; suspends judgment or passes it with reasonable fear of erring.</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>According to the objective norm (right vs. erroneous):</strong></p>
+          <table class="qa-table">
+            <tr><th>Type</th><th>Meaning</th></tr>
+            <tr><td><strong>Right / Correct</strong></td><td>Lines up with the objective truth (natural law).</td></tr>
+            <tr><td><strong>Erroneous</strong></td><td>Gets it wrong; does not agree with the objective norm.</td></tr>
+            <tr><td>Invincibly Erroneous</td><td>Error that was truly unavoidable — person is not blamed.</td></tr>
+            <tr><td>Vincibly Erroneous</td><td>Error due to one's own fault — person could have known better but chose not to find out.</td></tr>
+            <tr><td>Perplexed</td><td>Fears sin in whatever choice is made — conflict of values with no clear right answer.</td></tr>
+            <tr><td>Lax</td><td>Lets things slide too easily — sees grave sins as minor ones.</td></tr>
+            <tr><td>Scrupulous</td><td>Sees sin in everything, or sees venial sin as mortal sin — constant dread.</td></tr>
+            <tr><td>Compensatory</td><td>Overly focused on small details of morality while hiding a fundamental lack of generosity in spiritual life.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">When is conscience corrupted?</div>
+        <div class="qa-answer">
+          <p>Like any of God's good gifts, conscience can be corrupted. This happens when we become accountable to no one but ourselves — the trap of <strong>moral relativism</strong>. A conscience is corrupted when it adopts a false idea of autonomy and rejects any objective moral standard outside itself.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">How do we form our conscience?</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li>Conscience must be informed and enlightened.</li>
+            <li>Through education of conscience — prudent education teaches virtue and prevents selfishness, pride, and guilt-driven passivity.</li>
+            <li>Through reading and reflecting on the Word of God.</li>
+            <li>By seeking the advice of wise and competent people.</li>
+            <li>With the help of the Holy Spirit.</li>
+            <li>By learning and accepting what the Church teaches.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">How does one end up with an erroneous conscience?</div>
+        <div class="qa-answer">
+          <ul class="dot-list">
+            <li><strong>Ignorance</strong> — a poorly formed conscience that lacks proper knowledge.</li>
+            <li><strong>Bad example</strong> — corrupting influences from others in your environment.</li>
+            <li><strong>Enslavement to passions</strong> — allowing emotions or desires to override reason.</li>
+            <li><strong>Mistaken notion of autonomy</strong> — believing conscience is answerable to no one.</li>
+            <li><strong>Rejection of the Church's authority and teaching.</strong></li>
+            <li><strong>Lack of conversion and charity.</strong></li>
+          </ul>
+          <div class="exam-tip"><strong>Exam Tip</strong> Know the difference between vincible and invincible ignorance — professors love asking this. The Gaudium et Spes quote is worth memorizing word for word.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 8 ===== -->
+<div class="topic-card" id="topic8">
+  <div class="topic-header" onclick="toggleTopic('body8','tog8')">
+    <div class="topic-num">08</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Sin</div>
+      <div class="topic-subtitle">The Nature of Sin — Lesson 9</div>
+    </div>
+    <div class="topic-toggle" id="tog8">▼</div>
+  </div>
+  <div class="topic-body" id="body8">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>Definition of sin (CCC 1849, 1850)</li>
+        <li>Sin as a moral reality (sin as alienation) — CFC 1083</li>
+        <li>Sin as deviation and contradiction</li>
+        <li>Some erroneous notions of sin</li>
+        <li>Sin in the Old Testament: missing the mark, depravity, perversity, rebellion and transgression</li>
+        <li>Concept of sin in the OT: transgression, infidelity, rupture of the covenant, negative response</li>
+        <li>Concept of sin in the NT: ungrateful desertion, enmity against God</li>
+        <li>Capital sins</li>
+        <li>Dimensions of sin</li>
+        <li>Degrees of sin</li>
+        <li>3 conditions of grave sin</li>
+        <li>Kinds of internal sins</li>
+        <li>New capital sins (Vatican II)</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is the definition of sin? (CCC 1849-1850)</div>
+        <div class="qa-answer">
+          <ul class="dot-list">
+            <li>An offense against reason, truth, and right conscience.</li>
+            <li>A failure in genuine love for God and neighbor.</li>
+            <li>It wounds human nature and injures human solidarity.</li>
+          </ul>
+          <p style="margin-top:6px;">Sin is not just breaking a rule — it <strong>breaks a relationship</strong>. It is an attitude, an action, a failure to act, or a power that leads us into evil.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is sin as a moral reality — sin as alienation? (CFC 1083)</div>
+        <div class="qa-answer">
+          <blockquote>"Sin separates us from — alienates us from — our true selves (intra-personal), our neighbors (inter-personal), the larger community (societal), and God, the ground and source of all three." — CFC 1083</blockquote>
+          <p>Sin makes us strangers to ourselves and to others. It is a form of self-exclusion from love and community.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is sin as deviation and contradiction?</div>
+        <div class="qa-answer">
+          <ul class="dot-list">
+            <li><strong>Sin as deviation</strong> — a voluntary turning away from the right order. A free choice to step off the path of good.</li>
+            <li><strong>Sin as contradiction</strong> — an internal conflict between our true nature (oriented toward God) and our earthly tendencies. Sin is also called <em>failure to love</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are some erroneous (wrong) notions of sin?</div>
+        <div class="qa-answer">
+          <table class="qa-table">
+            <tr><th>Wrong Idea</th><th>Correction</th></tr>
+            <tr><td>Sin is just breaking a rule in a book.</td><td>Sin is a relational rupture — it wounds your relationship with God, self, and others.</td></tr>
+            <tr><td>Sin is only a feeling of guilt.</td><td>Sin is an objective moral reality independent of your emotional state. You can sin without feeling guilty.</td></tr>
+            <tr><td>Sin cannot be avoided.</td><td>While humans are prone to sin, they retain freedom and responsibility. God's grace makes avoiding sin possible.</td></tr>
+            <tr><td>Whatever I do, the consequences will hurt even my grandchildren.</td><td>While social sin has lasting effects, each person is responsible for their own choices. Conversion and grace can break cycles of sin.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the concept of sin in the Old and New Testament?</div>
+        <div class="qa-answer">
+          <p><strong>Old Testament — three basic notions:</strong> missing the mark, depravity and perversity, rebellion and transgression.</p>
+          <table class="qa-table">
+            <tr><th>OT Concept</th><th>Meaning</th></tr>
+            <tr><td>Transgression</td><td>Deliberate violation of God's law and will.</td></tr>
+            <tr><td>Infidelity</td><td>Unfaithfulness to the covenant relationship with God.</td></tr>
+            <tr><td>Rupture of the Covenant</td><td>Sin breaks the bond between God and His people.</td></tr>
+            <tr><td>Negative Response</td><td>A refusal of God's call; leads to spiritual and physical death.</td></tr>
+          </table>
+          <p style="margin-top:8px;"><strong>New Testament:</strong></p>
+          <ul class="dot-list">
+            <li><strong>Ungrateful desertion</strong> — sin is turning away from the Lord, like the Prodigal Son (Lk 15).</li>
+            <li><strong>Enmity against God</strong> — sinners are excluded from the Kingdom of God. The capital sin of the NT is refusing to recognize the power of God in Christ (Jn 8:24).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the seven capital sins? (PEGSLAW)</div>
+        <div class="qa-answer">
+          <p>Listed by Pope Gregory the Great. Called "capital" not because they are always grave, but because they easily become vices and sources of many other sins. Remember: <strong>PEGSLAW</strong></p>
+          <table class="qa-table">
+            <tr><th>Letter</th><th>Sin</th><th>Short Description</th></tr>
+            <tr><td><strong>P</strong></td><td>Pride</td><td>Thinking you are better than everyone. Opposed to humility.</td></tr>
+            <tr><td><strong>E</strong></td><td>Envy</td><td>Feeling sad when others do well. Opposed to brotherliness.</td></tr>
+            <tr><td><strong>G</strong></td><td>Gluttony</td><td>Eating or consuming too much. Opposed to temperance.</td></tr>
+            <tr><td><strong>S</strong></td><td>Sloth</td><td>Laziness about duties to God and spiritual things.</td></tr>
+            <tr><td><strong>L</strong></td><td>Lust</td><td>Wanting sexual pleasure in the wrong way. Opposed to chastity.</td></tr>
+            <tr><td><strong>A</strong></td><td>Avarice/Greed</td><td>Loving money too much; desiring what belongs to others.</td></tr>
+            <tr><td><strong>W</strong></td><td>Wrath/Anger</td><td>Uncontrolled anger that wants revenge. Opposed to patience.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the dimensions of sin?</div>
+        <div class="qa-answer">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">Personal Dimension</div><div class="mc-body">Sin destroys your inner wholeness (intra-personal). It harms your relationship with yourself.</div></div>
+            <div class="mini-card"><div class="mc-title">Social Dimension</div><div class="mc-body">Sin causes harm to your neighbor (inter-personal). It damages relationships in community.</div></div>
+            <div class="mini-card"><div class="mc-title">Religious Dimension</div><div class="mc-body">Sin rejects the structures established by God — ultimately a rejection of God Himself.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the degrees of sin? What are the 3 conditions for grave sin?</div>
+        <div class="qa-answer">
+          <div class="block block-warn"><strong>Mortal Sin</strong> (from Latin <em>mors</em>, death) — a morally wrong decision so serious that it gives a wrong orientation to your whole life and causes a total break in your relationship with God.</div>
+          <div class="block block-info"><strong>Venial Sin</strong> (from Latin <em>venia</em>, pardon) — a sin that weakens or strains your relationship with God, but does not cause a total rupture.</div>
+          <p style="margin-top:8px;"><strong>Three conditions for a sin to be mortal (all three must be present at the same time):</strong></p>
+          <ul class="num-list">
+            <li><strong>Gravity of matter</strong> — the act must be seriously wrong, not minor.</li>
+            <li><strong>Full knowledge</strong> — the person must fully know and be aware that the choice is wrong.</li>
+            <li><strong>Full consent</strong> — the person must freely and deliberately choose to do it anyway.</li>
+          </ul>
+          <div class="block block-tip">If even one of these three is missing, the sin is only venial. This detail shows real understanding — professors love it.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the kinds of internal sins?</div>
+        <div class="qa-answer">
+          <p>Internal sins occur in the mind — in thought and desire:</p>
+          <ul class="num-list">
+            <li><strong>Mental complacency in sinful imaginations</strong> — taking pleasure in sinful thoughts without intending to act on them.</li>
+            <li><strong>Sinful joy</strong> — taking pleasure in an evil deed done to another.</li>
+            <li><strong>Sinful regret</strong> — disappointment in not having performed an evil deed.</li>
+            <li><strong>Evil desire</strong> — the desire or resolution to perform a sinful action.</li>
+            <li><strong>Prejudice or bias</strong> — a preconceived judgment that injures another person's rights.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the new capital sins? (Vatican II)</div>
+        <div class="qa-answer">
+          <p>The Church also identifies modern social sins — these hurt whole communities and the world:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:6px;">
+            <span class="tag red">Polluting the environment</span>
+            <span class="tag red">Misuse of genetic engineering</span>
+            <span class="tag red">Obscene riches</span>
+            <span class="tag red">Drug trafficking</span>
+            <span class="tag red">Abortion</span>
+            <span class="tag red">Pedophilia</span>
+            <span class="tag red">Causing social injustice</span>
+          </div>
+          <div class="exam-tip"><strong>Exam Tip</strong> PEGSLAW lets you name all seven capital sins without hesitating. For mortal sin, stress that all three conditions must be present at the <em>same time</em>. That one detail shows real preparation.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 9 ===== -->
+<div class="topic-card" id="topic9">
+  <div class="topic-header" onclick="toggleTopic('body9','tog9')">
+    <div class="topic-num">09</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Moral Actions</div>
+      <div class="topic-subtitle">Object, End, and Circumstances</div>
+    </div>
+    <div class="topic-toggle" id="tog9">▼</div>
+  </div>
+  <div class="topic-body" id="body9">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What is the difference between Human Acts and Acts of Man?</li>
+        <li>Elements of Human Acts: knowledge, freedom, voluntariness</li>
+        <li>Determinants of morality:</li>
+        <li class="sub">Act itself (Object)</li>
+        <li class="sub">Circumstances</li>
+        <li class="sub">Intentions</li>
+        <li>The different types of circumstances</li>
+        <li>Principles of intention</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What is the difference between Human Acts and Acts of Man?</div>
+        <div class="qa-answer">
+          <table class="qa-table">
+            <tr><th>Human Acts</th><th>Acts of Man</th></tr>
+            <tr>
+              <td>Actions performed with knowledge, freedom, and voluntariness. The person is fully in control. These are fully judged morally — can be called good or evil.<br><br><em>Example: Deliberately lying to someone.</em></td>
+              <td>Actions done without full deliberation or consent — reflexes, actions under compulsion, while asleep or unconscious. Not subject to full moral evaluation — the person is not fully responsible.<br><br><em>Example: Sneezing; sleepwalking; an involuntary reflex.</em></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the elements of Human Acts?</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li><strong>Knowledge</strong> — a person is not responsible for an act done in ignorance, unless the ignorance is their own fault. Knowledge is needed for full moral responsibility.</li>
+            <li><strong>Freedom</strong> — "Freedom makes man responsible for his acts to the extent that they are voluntary." (CCC 1734) Without freedom, there is no moral culpability.</li>
+            <li><strong>Voluntariness</strong> — from the Latin <em>voluntas</em> (will). The act of the will directing toward a chosen end. This is essential to a human act.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the determinants of morality?</div>
+        <div class="qa-answer">
+          <div class="mini-grid">
+            <div class="mini-card"><div class="mc-title">1. Object (Act itself)</div><div class="mc-body">What you are actually doing — the primary source for judging an action. A lie remains a lie regardless of purpose. Some acts are intrinsically evil.</div></div>
+            <div class="mini-card"><div class="mc-title">2. Circumstances</div><div class="mc-body">Conditions outside the act that affect it by increasing or lessening voluntariness. They can make a good act better or a bad act worse — but cannot make an evil act good.</div></div>
+            <div class="mini-card"><div class="mc-title">3. Intention (End)</div><div class="mc-body">The reason or goal for which you do the act. Essential to moral evaluation. A good intention alone cannot justify an evil act.</div></div>
+          </div>
+          <blockquote>"Bonum ex integra causa, malum ex quocumque defectu" — Good comes from a wholly good cause; evil comes from any single defect. All three must be good for the act to be morally good.</blockquote>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the different types of circumstances?</div>
+        <div class="qa-answer">
+          <table class="qa-table">
+            <tr><th>Circumstance</th><th>Key Question</th><th>Example</th></tr>
+            <tr><td><strong>Person</strong></td><td>WHO? — the doer and the receiver of the act</td><td>Giving aid done by a poor Metro Aide is more meritorious than when done by a billionaire.</td></tr>
+            <tr><td><strong>Place</strong></td><td>WHERE? — where the act is performed</td><td>Creating scandal inside a church is worse than outside.</td></tr>
+            <tr><td><strong>Time</strong></td><td>WHEN? — the moment of the act</td><td>Fasting on Ash Wednesday is a good act made better by its timing.</td></tr>
+            <tr><td><strong>Manner</strong></td><td>HOW? — the way the act is done</td><td>Seducing someone using a false promise of marriage makes the act worse.</td></tr>
+            <tr><td><strong>Condition of Agent</strong></td><td>WHAT CONDITION? — ignorance, fear, habits, emotions</td><td>Missing Sunday Mass due to invincible ignorance removes the sin.</td></tr>
+            <tr><td><strong>Thing itself</strong></td><td>WHAT? — special quality of the object involved</td><td>Stealing ₱1M is worse than stealing ₱7.</td></tr>
+            <tr><td><strong>Means</strong></td><td>BY WHAT MEANS / WHOSE HELP?</td><td>Robbing a bank with help from the bank's own security (inside job) is aggravated by this circumstance.</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What are the principles of intention?</div>
+        <div class="qa-answer">
+          <ul class="num-list">
+            <li><strong>Good act + good intention = doubly good.</strong> Example: giving money to the poor to ease their suffering.</li>
+            <li><strong>Bad act + bad intention = doubly bad.</strong> Example: accepting a bribe to fund vices.</li>
+            <li><strong>Good act + bad intention = bad.</strong> Example: a governor visiting flood victims only for media coverage — the good act is ruined by the bad motive.</li>
+            <li><strong>Bad act + good intention = still bad</strong> (though guilt may be lessened). Example: cheating on an exam to save a scholarship — the good goal does not make cheating okay.</li>
+            <li><strong>Neutral act + good intention = good.</strong> Example: walking into a store specifically to help a stranger.</li>
+            <li><strong>Neutral act + bad intention = bad.</strong> Example: walking into a store to steal.</li>
+          </ul>
+          <div class="exam-tip"><strong>Exam Tip</strong> The stolen money example ("bad act, good intention") is perfect to use. Try to have one short example ready for each of the six intention rules — it shows you understand, not just memorized.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOPIC 10 ===== -->
+<div class="topic-card" id="topic10">
+  <div class="topic-header" onclick="toggleTopic('body10','tog10')">
+    <div class="topic-num">10</div>
+    <div class="topic-title-wrap">
+      <div class="topic-title">Personal Ethics</div>
+      <div class="topic-subtitle">5th Commandment · Life, Dignity &amp; Moral Teaching</div>
+    </div>
+    <div class="topic-toggle" id="tog10">▼</div>
+  </div>
+  <div class="topic-body" id="body10">
+    <div class="guide-questions">
+      <div class="guide-label">Guide Questions</div>
+      <ul class="guide-list">
+        <li>What are the values of the 5th commandment?</li>
+        <li>What are the offenses against life? (Gaudium et Spes 27)</li>
+        <li>What are the violations of the integrity of the human person?</li>
+        <li>Christian teachings on:</li>
+        <li class="sub">Abortion</li>
+        <li class="sub">Euthanasia</li>
+        <li class="sub">Suicide</li>
+        <li class="sub">Capital punishment</li>
+        <li class="sub">Morality of risking one's life</li>
+        <li class="sub">Self-defense</li>
+        <li class="sub">Just War Theory</li>
+      </ul>
+    </div>
+    <div class="qa-section">
+
+      <div class="qa-item">
+        <div class="qa-question">What are the values of the 5th Commandment? What are offenses against life?</div>
+        <div class="qa-answer">
+          <p>The 5th Commandment is: <strong>You shall not kill.</strong> This means God is the owner of life — not us. We are only caretakers of life, and we have a duty to protect it from the moment it begins until it ends naturally.</p>
+          <p>According to <strong>Gaudium et Spes 27</strong>, offenses against life include:</p>
+          <div style="display:flex; flex-wrap:wrap; gap:6px; margin:8px 0;">
+            <span class="tag red">Murder</span>
+            <span class="tag red">Genocide</span>
+            <span class="tag red">Abortion</span>
+            <span class="tag red">Euthanasia</span>
+            <span class="tag red">Suicide</span>
+            <span class="tag red">Mutilation</span>
+            <span class="tag red">Torture</span>
+            <span class="tag red">Subhuman living conditions</span>
+            <span class="tag red">Arbitrary imprisonment</span>
+            <span class="tag red">Deportation</span>
+          </div>
+          <p style="font-size:13.5px;">Violations of the integrity of the human person include: physical and mental torture, threats against another person, and actions that degrade human dignity.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Christian teaching on Abortion?</div>
+        <div class="qa-answer">
+          <p>Abortion is always wrong because it directly ends an innocent human life. From the moment of conception, there is a unique human person deserving full protection.</p>
+          <p>However, the Church also teaches that we must address the root causes that push women into that choice — poverty, lack of support, fear. Saying abortion is wrong without helping women in hard situations is an incomplete answer. The response must be both moral <em>and</em> compassionate.</p>
+          <div class="block block-warn"><strong>Church Position:</strong> Abortion is intrinsically evil — it is never morally permissible. Those who procure, perform, or consent to abortion incur automatic excommunication.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Christian teaching on Euthanasia?</div>
+        <div class="qa-answer">
+          <p>Euthanasia — directly killing a patient to end their suffering — is always wrong. This includes both active euthanasia (giving a lethal injection) and assisted suicide.</p>
+          <p>However, we are not required to use every possible medical treatment to keep someone alive. <strong>Extraordinary means</strong> (treatments that offer no real hope and only prolong suffering) are not required. What is always required are the basics: food, water, and pain relief.</p>
+          <div class="block block-tip"><strong>Key moral distinction:</strong> There is a big difference between stopping a hopeless treatment (morally acceptable) and actively killing someone (always wrong). Letting someone die naturally is not the same as killing them.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Christian teaching on Suicide?</div>
+        <div class="qa-answer">
+          <p>Suicide is the taking of one's own life. The Church teaches it is morally wrong because life belongs to God, and we do not have the right to end it on our own terms.</p>
+          <p>However, the Church also recognizes that in most cases, suicide happens because of deep emotional pain, mental illness, or despair — it is often a kind of short circuit of the mind, not a cold and calculated choice. This means moral guilt is often diminished.</p>
+          <p>The right response to someone struggling with suicidal thoughts is <strong>compassion and help</strong> — assisting that person to feel loved and valued, not condemnation.</p>
+          <div class="block block-info">The Church teaches that we should not deny Christian burial to those who died by suicide, out of trust in God's mercy.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Christian teaching on Capital Punishment?</div>
+        <div class="qa-answer">
+          <p>Capital punishment (the death penalty) may only be used as a last resort — only when it is the only way to protect society from a grave threat. The Church teaches that this is almost never the case in today's world, because non-lethal means (like imprisonment) can adequately protect society.</p>
+          <blockquote>Pope Francis has declared that capital punishment is "inadmissible" and that the Church works for its abolition worldwide (CCC 2267).</blockquote>
+          <p>Non-lethal options should always be tried first. The dignity of even the worst offender must be respected.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the morality of risking one's life?</div>
+        <div class="qa-answer">
+          <p>While we have a duty to protect our own life, we may risk it for a proportionate reason. It is morally acceptable to risk your life when:</p>
+          <ul class="dot-list">
+            <li>The reason is proportionate — such as saving another person's life, defending your country, or performing a duty that benefits the common good.</li>
+            <li>The risk is accepted, not sought — you do not intend to die, but you accept the possibility.</li>
+          </ul>
+          <p>Example: A firefighter running into a burning building to save lives is risking life for a proportionate reason — this is heroic, not suicidal.</p>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Christian teaching on Self-Defense?</div>
+        <div class="qa-answer">
+          <p>Self-defense is not murder — a person has the right to protect their life and the lives of others. However, three conditions must all be met:</p>
+          <ul class="num-list">
+            <li><strong>The threat must be real and happening now</strong> — not imagined or in the future.</li>
+            <li><strong>What you are defending must be important enough to justify it</strong> — your life or the life of another.</li>
+            <li><strong>The force used must match the threat</strong> — you cannot use excessive force. Once the danger is gone, the right to use force ends.</li>
+          </ul>
+          <div class="block block-green">Protecting others (like your family) from attack is not only morally permitted — it can be a moral duty. But vengeance, excessive force, and pre-emptive aggression are never justified.</div>
+        </div>
+      </div>
+
+      <div class="qa-item">
+        <div class="qa-question">What is the Just War Theory?</div>
+        <div class="qa-answer">
+          <p>War is never good, but sometimes it may be the lesser evil in extreme circumstances. For a war to be morally justified, <strong>all four conditions must be met at the same time</strong>:</p>
+          <ul class="num-list">
+            <li><strong>Just cause</strong> — the war must be in response to a real and serious injustice (e.g., self-defense against an aggressor). All peaceful options must have been tried first.</li>
+            <li><strong>Right authority</strong> — the war must be declared by a legitimate governing authority — not a private group or individual.</li>
+            <li><strong>Right intention</strong> — the goal must be peace and justice, not revenge, power, or conquest.</li>
+            <li><strong>Proportionate means</strong> — the methods used must be controlled and proportionate. Civilian casualties must be minimized. The harm caused must not be greater than the good achieved.</li>
+          </ul>
+          <div class="block block-warn"><strong>Nuclear war is always wrong</strong> — its destruction cannot be limited or controlled. It inevitably causes disproportionate harm to civilians and the environment, so it can never meet the conditions of Just War.</div>
+          <div class="exam-tip"><strong>Exam Tip</strong> Personal ethics topics get follow-up questions a lot. Know the conditions for each issue — especially the four conditions of Just War and the three conditions of self-defense. Professors want to see you apply the rules, not just list them.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="back-top"><a href="#top">↑ Back to top</a></div>
+
+</div><!-- end container -->
+
+<script>
+function toggleTopic(bodyId, togId) {
+  const body = document.getElementById(bodyId);
+  const tog = document.getElementById(togId);
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  tog.classList.toggle('open', !isOpen);
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.topic-card');
+  cards.forEach(card => {
+    if (!q) {
+      card.style.display = '';
+      return;
+    }
+    const text = card.textContent.toLowerCase();
+    card.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+// Auto-open topic from hash
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash;
+  if (hash) {
+    const num = hash.replace('#topic','');
+    const bodyEl = document.getElementById('body'+num);
+    const togEl = document.getElementById('tog'+num);
+    if (bodyEl) {
+      bodyEl.classList.add('open');
+      togEl.classList.add('open');
+      setTimeout(() => {
+        const target = document.querySelector(hash);
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      }, 100);
+    }
+  }
+});
+
+// Handle nav clicks
+document.querySelectorAll('nav a, .topic-pills a').forEach(link => {
+  link.addEventListener('click', e => {
+    const href = link.getAttribute('href');
+    if (href && href.startsWith('#topic')) {
+      const num = href.replace('#topic','');
+      const bodyEl = document.getElementById('body'+num);
+      const togEl = document.getElementById('tog'+num);
+      if (bodyEl && !bodyEl.classList.contains('open')) {
+        bodyEl.classList.add('open');
+        togEl.classList.add('open');
+      }
+    }
+  });
+});
+</script>
+</body>
+</html>
